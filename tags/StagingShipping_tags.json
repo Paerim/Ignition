@@ -1,0 +1,232 @@
+{
+  "name": "StagingShipping",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Schedule",
+      "tagType": "AtomicTag",
+      "valueSource": "memory",
+      "dataType": "DataSet",
+      "value": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "truckNo",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "customer",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "stagingStart",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "stagingEnd",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "shippingStart",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "shippingEnd",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "loadingStart",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "loadingEnd",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "arrivePlan",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "departPlan",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "stagingActual",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "shippingActual",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "loadingActual",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "arriveActual",
+            "type": "java.lang.String"
+          },
+          {
+            "name": "departActual",
+            "type": "java.lang.String"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "Truck01",
+            "Toyota",
+            "08:05",
+            "08:10",
+            "08:10",
+            "08:15",
+            "08:15",
+            "08:20",
+            "08:15",
+            "08:20",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "Truck02",
+            "Toyota",
+            "09:05",
+            "09:10",
+            "09:10",
+            "09:15",
+            "09:15",
+            "09:20",
+            "09:15",
+            "09:20",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "Truck03",
+            "Toyota",
+            "14:05",
+            "14:10",
+            "14:10",
+            "14:15",
+            "14:15",
+            "14:20",
+            "14:15",
+            "14:20",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "name": "ScheduleDate",
+      "tagType": "AtomicTag",
+      "valueSource": "memory",
+      "dataType": "String",
+      "value": ""
+    },
+    {
+      "name": "ToleranceMin",
+      "tagType": "AtomicTag",
+      "valueSource": "memory",
+      "dataType": "Int4",
+      "value": 0
+    },
+    {
+      "name": "PLC",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "StagingDone",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "Sensor #1 - pallet staged. Rising edge stamps Staging actual.",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif initialChange or currentValue is None or not currentValue.value:\n\t\treturn\n\tif previousValue is not None and previousValue.value:\n\t\treturn\n\tstaging.data.onTrigger('StagingDone', tagPath)"
+            }
+          ]
+        },
+        {
+          "name": "ShippingDone",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "Sensor #2 - pallet shipped. Rising edge stamps Shipping actual.",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif initialChange or currentValue is None or not currentValue.value:\n\t\treturn\n\tif previousValue is not None and previousValue.value:\n\t\treturn\n\tstaging.data.onTrigger('ShippingDone', tagPath)"
+            }
+          ]
+        },
+        {
+          "name": "LoadingDone",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "Sensor #3 - pallet loaded. Rising edge stamps Loading actual.",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif initialChange or currentValue is None or not currentValue.value:\n\t\treturn\n\tif previousValue is not None and previousValue.value:\n\t\treturn\n\tstaging.data.onTrigger('LoadingDone', tagPath)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HMI",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "TruckArrive",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "HMI push button Truck Arrive. Rising edge stamps Truck Arrive actual.",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif initialChange or currentValue is None or not currentValue.value:\n\t\treturn\n\tif previousValue is not None and previousValue.value:\n\t\treturn\n\tstaging.data.onTrigger('TruckArrive', tagPath)"
+            }
+          ]
+        },
+        {
+          "name": "TruckDeparture",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "HMI push button Truck Departure. Rising edge stamps Truck Departure actual.",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif initialChange or currentValue is None or not currentValue.value:\n\t\treturn\n\tif previousValue is not None and previousValue.value:\n\t\treturn\n\tstaging.data.onTrigger('TruckDeparture', tagPath)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

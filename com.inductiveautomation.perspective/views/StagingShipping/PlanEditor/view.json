@@ -1,0 +1,1463 @@
+{
+  "custom": {
+    "rows": [],
+    "dirty": false,
+    "message": ""
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600,
+      "height": 800
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "fontFamily": "Segoe UI, Tahoma, Arial, sans-serif"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Head"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "backgroundColor": "#0B2230",
+            "alignItems": "center"
+          }
+        },
+        "position": {
+          "basis": "60px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Title"
+            },
+            "props": {
+              "text": "Staging & Shipping  -  Plan",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "26px",
+                "fontWeight": "bold",
+                "paddingLeft": "16px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Back"
+            },
+            "props": {
+              "text": "Open dashboard",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "15px",
+                "cursor": "pointer",
+                "textDecoration": "underline",
+                "paddingRight": "16px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.navigate('/staging')"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Toolbar"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "padding": "8px 12px",
+            "backgroundColor": "#F4F6F8",
+            "borderBottom": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "56px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Add"
+            },
+            "props": {
+              "text": "+ Add truck",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#2E6DB4",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.rows = staging.data.newRow(self.view.custom.rows)\n\tself.view.custom.dirty = True"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Delete"
+            },
+            "props": {
+              "text": "Delete selected",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#E53935",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "{../Table.props.selection.selectedRow} != null && {../Table.props.selection.selectedRow} >= 0"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\trows = staging.data.toPlain(self.view.custom.rows)\n\ti = self.getSibling('Table').props.selection.selectedRow\n\tif i is not None and 0 <= i < len(rows):\n\t\tdel rows[i]\n\t\tself.view.custom.rows = rows\n\t\tself.getSibling('Table').props.selection.selectedRow = None\n\t\tself.view.custom.dirty = True"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Up"
+            },
+            "props": {
+              "text": "Move up",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#607D8B",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "{../Table.props.selection.selectedRow} != null && {../Table.props.selection.selectedRow} > 0"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\trows = staging.data.toPlain(self.view.custom.rows)\n\ti = self.getSibling('Table').props.selection.selectedRow\n\tj = i - 1\n\tif i is not None and 0 <= j < len(rows):\n\t\trows[i], rows[j] = rows[j], rows[i]\n\t\tself.view.custom.rows = rows\n\t\tself.getSibling('Table').props.selection.selectedRow = j\n\t\tself.view.custom.dirty = True"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Down"
+            },
+            "props": {
+              "text": "Move down",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#607D8B",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "{../Table.props.selection.selectedRow} != null && {../Table.props.selection.selectedRow} >= 0"
+                  }
+                }
+              }
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\trows = staging.data.toPlain(self.view.custom.rows)\n\ti = self.getSibling('Table').props.selection.selectedRow\n\tj = i + 1\n\tif i is not None and 0 <= j < len(rows):\n\t\trows[i], rows[j] = rows[j], rows[i]\n\t\tself.view.custom.rows = rows\n\t\tself.getSibling('Table').props.selection.selectedRow = j\n\t\tself.view.custom.dirty = True"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Spacer"
+            },
+            "props": {
+              "direction": "row",
+              "style": {}
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "children": []
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "TolL"
+            },
+            "props": {
+              "text": "On time tolerance (+/- min)",
+              "style": {
+                "color": "#1F2D3D",
+                "fontSize": "15px",
+                "paddingRight": "6px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.input.numeric-entry-field",
+            "version": 0,
+            "meta": {
+              "name": "Tolerance"
+            },
+            "props": {
+              "format": "0",
+              "spinner": {
+                "enabled": true
+              },
+              "style": {
+                "fontSize": "16px"
+              }
+            },
+            "position": {
+              "basis": "90px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "type": "tag",
+                  "config": {
+                    "mode": "direct",
+                    "tagPath": "[default]StagingShipping/ToleranceMin",
+                    "bidirectional": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Spacer2"
+            },
+            "props": {
+              "direction": "row",
+              "style": {}
+            },
+            "position": {
+              "basis": "20px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": []
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Reload"
+            },
+            "props": {
+              "text": "Reload",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#607D8B",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.rows = staging.data.loadPlan()\n\tself.view.custom.dirty = False\n\tself.view.custom.message = 'Reloaded'"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "ClearAct"
+            },
+            "props": {
+              "text": "Clear actual times",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#F28C28",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tstaging.data.clearActuals()\n\tself.view.custom.rows = staging.data.loadPlan()\n\tself.view.custom.message = 'Actual times cleared'"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "Save"
+            },
+            "props": {
+              "text": "Save plan",
+              "style": {
+                "fontSize": "16px",
+                "backgroundColor": "#2DB84B",
+                "borderRadius": "6px",
+                "margin": "0 6px 0 0"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tok, msg = staging.data.savePlan(self.view.custom.rows)\n\tself.view.custom.message = msg\n\tif ok:\n\t\tself.view.custom.rows = staging.data.loadPlan()\n\t\tself.view.custom.dirty = False"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Help"
+        },
+        "props": {
+          "text": "Double-click a cell to edit. Times as HH:mm (0805 or 8.05 is also accepted). Actual columns come from the PLC / HMI and are not edited here.",
+          "style": {
+            "color": "#5B6B7A",
+            "fontSize": "14px",
+            "padding": "6px 14px"
+          }
+        },
+        "position": {
+          "basis": "30px",
+          "grow": 0,
+          "shrink": 0
+        }
+      },
+      {
+        "type": "ia.display.table",
+        "version": 0,
+        "meta": {
+          "name": "Table"
+        },
+        "props": {
+          "data": [],
+          "columns": [
+            {
+              "field": "truckNo",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Truck No.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "customer",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 130,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Customer",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "stagingStart",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Staging start",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "stagingEnd",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Staging end",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "shippingStart",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Shipping start",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "shippingEnd",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Shipping end",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "loadingStart",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Loading start",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "loadingEnd",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Loading end",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "arrivePlan",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Truck Arrive",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "departPlan",
+              "visible": true,
+              "editable": true,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 110,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Truck Departure",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "stagingActual",
+              "visible": true,
+              "editable": false,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 95,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Staging act.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "shippingActual",
+              "visible": true,
+              "editable": false,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 95,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Shipping act.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "loadingActual",
+              "visible": true,
+              "editable": false,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 95,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Loading act.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "arriveActual",
+              "visible": true,
+              "editable": false,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 95,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Arrive act.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            },
+            {
+              "field": "departActual",
+              "visible": true,
+              "editable": false,
+              "render": "auto",
+              "justify": "center",
+              "align": "center",
+              "resizable": true,
+              "sortable": false,
+              "sort": "none",
+              "width": 95,
+              "strictWidth": false,
+              "style": {
+                "classes": "",
+                "fontSize": "16px"
+              },
+              "header": {
+                "title": "Depart act.",
+                "justify": "center",
+                "align": "center",
+                "style": {
+                  "classes": "",
+                  "fontSize": "15px",
+                  "fontWeight": "bold"
+                }
+              },
+              "footer": {
+                "title": "",
+                "justify": "left",
+                "align": "center",
+                "style": {
+                  "classes": ""
+                }
+              },
+              "boolean": "checkbox",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {},
+              "dateFormat": "MM/DD/YYYY",
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": false,
+                "strict": false,
+                "nullFormatValue": ""
+              },
+              "viewPath": "",
+              "viewParams": {}
+            }
+          ],
+          "virtualized": false,
+          "pager": {
+            "top": false,
+            "bottom": false
+          },
+          "selection": {
+            "mode": "single",
+            "enableRowSelection": true,
+            "enableColumnSelection": false,
+            "selectedRow": null,
+            "selectedColumn": null,
+            "data": []
+          },
+          "rows": {
+            "height": 42,
+            "striped": {
+              "enabled": true,
+              "color": {
+                "odd": "#F7F9FB",
+                "even": "#FFFFFF"
+              }
+            }
+          },
+          "headerStyle": {
+            "backgroundColor": "#DCE3EA",
+            "fontSize": "15px"
+          },
+          "style": {
+            "fontSize": "16px"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.custom.rows"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onEditCellCommit": {
+              "config": {
+                "script": "\tv = event.value\n\tif event.column not in ('truckNo', 'customer'):\n\t\tt = staging.data.normTime(v)\n\t\tif t is None:\n\t\t\tself.view.custom.message = \"'%s' is not a time (HH:mm)\" % v\n\t\t\treturn\n\t\tv = t\n\tself.view.custom.rows[event.row][event.column] = v\n\tself.view.custom.dirty = True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Status"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "borderTop": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "36px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Msg"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontSize": "15px",
+                "paddingLeft": "14px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.message"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if(indexOf({view.custom.message}, 'not') >= 0 || indexOf({view.custom.message}, 'empty') >= 0 || indexOf({view.custom.message}, 'before') >= 0, '#E53935', '#1F2D3D')"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Dirty"
+            },
+            "props": {
+              "text": "Unsaved changes",
+              "style": {
+                "color": "#F28C28",
+                "fontSize": "15px",
+                "fontWeight": "bold",
+                "paddingRight": "14px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.dirty"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "propConfig": {
+    "custom.rows": {
+      "persistent": true
+    },
+    "custom.dirty": {
+      "persistent": true
+    },
+    "custom.message": {
+      "persistent": true
+    }
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.rows = staging.data.loadPlan()"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "custom": {},
+  "params": {
+    "rowId": "1",
+    "truckNo": "Truck01",
+    "customer": "Toyota",
+    "arrivePlan": "08:15",
+    "arriveActual": "",
+    "arriveStatus": "Waiting",
+    "arriveStatusBg": "#B0BEC5",
+    "departPlan": "08:20",
+    "departActual": "",
+    "departStatus": "Waiting",
+    "departStatusBg": "#B0BEC5"
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1000,
+      "height": 96
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row",
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "borderBottom": "1px solid #C9D3DC"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Truck"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "justifyContent": "center",
+            "paddingLeft": "12px"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.2,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "No"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#1F2D3D",
+                "fontSize": "22px",
+                "fontWeight": "bold"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.truckNo"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Cust"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#5B6B7A",
+                "fontSize": "16px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.customer"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Arrive"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderLeft": "1px solid #C9D3DC",
+            "padding": "2px 6px"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 2,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Plan"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#5B6B7A",
+                "fontSize": "16px",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "26px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "concat('Truck Arrive  plan ', {view.params.arrivePlan}, '   actual ', if({view.params.arriveActual} = '', '--:--', {view.params.arriveActual}))"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Btns"
+            },
+            "props": {
+              "direction": "row",
+              "style": {}
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "children": [
+              {
+                "type": "ia.input.button",
+                "version": 0,
+                "meta": {
+                  "name": "Stamp"
+                },
+                "props": {
+                  "text": "Truck Arrive",
+                  "style": {
+                    "fontSize": "18px",
+                    "fontWeight": "bold",
+                    "backgroundColor": "#2E6DB4",
+                    "borderRadius": "8px",
+                    "margin": "6px 4px"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.params.arriveActual} = ''"
+                      }
+                    }
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tstaging.data.stamp('arriveActual', self.view.params.rowId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ia.input.button",
+                "version": 0,
+                "meta": {
+                  "name": "Clear"
+                },
+                "props": {
+                  "text": "Clear",
+                  "style": {
+                    "fontSize": "18px",
+                    "fontWeight": "bold",
+                    "backgroundColor": "#78909C",
+                    "borderRadius": "8px",
+                    "margin": "6px 4px"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.params.arriveActual} != ''"
+                      }
+                    }
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tstaging.data.clearActual('arriveActual', self.view.params.rowId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "ArriveStatus"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": "17px",
+            "fontWeight": "bold",
+            "textAlign": "center",
+            "borderRadius": "8px",
+            "margin": "18px 6px"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.arriveStatus"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.arriveStatusBg"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Depart"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderLeft": "1px solid #C9D3DC",
+            "padding": "2px 6px"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 2,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Plan"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#5B6B7A",
+                "fontSize": "16px",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "26px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "concat('Truck Departure  plan ', {view.params.departPlan}, '   actual ', if({view.params.departActual} = '', '--:--', {view.params.departActual}))"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Btns"
+            },
+            "props": {
+              "direction": "row",
+              "style": {}
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "children": [
+              {
+                "type": "ia.input.button",
+                "version": 0,
+                "meta": {
+                  "name": "Stamp"
+                },
+                "props": {
+                  "text": "Truck Departure",
+                  "style": {
+                    "fontSize": "18px",
+                    "fontWeight": "bold",
+                    "backgroundColor": "#2E6DB4",
+                    "borderRadius": "8px",
+                    "margin": "6px 4px"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.params.departActual} = ''"
+                      }
+                    }
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tstaging.data.stamp('departActual', self.view.params.rowId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "ia.input.button",
+                "version": 0,
+                "meta": {
+                  "name": "Clear"
+                },
+                "props": {
+                  "text": "Clear",
+                  "style": {
+                    "fontSize": "18px",
+                    "fontWeight": "bold",
+                    "backgroundColor": "#78909C",
+                    "borderRadius": "8px",
+                    "margin": "6px 4px"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "{view.params.departActual} != ''"
+                      }
+                    }
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tstaging.data.clearActual('departActual', self.view.params.rowId)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "DepartStatus"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": "17px",
+            "fontWeight": "bold",
+            "textAlign": "center",
+            "borderRadius": "8px",
+            "margin": "18px 6px"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.departStatus"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.departStatusBg"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "propConfig": {
+    "params.rowId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.truckNo": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.customer": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arrivePlan": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveActual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveStatus": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveStatusBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departPlan": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departActual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departStatus": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departStatusBg": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  }
+}

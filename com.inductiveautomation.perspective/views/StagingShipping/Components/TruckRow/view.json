@@ -1,0 +1,555 @@
+{
+  "custom": {},
+  "params": {
+    "truckNo": "Truck01",
+    "customer": "Toyota",
+    "rowBg": "#FFFFFF",
+    "arrivePlan": "08:15",
+    "arriveActual": "--:--",
+    "arriveBg": "#ECEFF1",
+    "arriveColor": "#90A4AE",
+    "departPlan": "08:20",
+    "departActual": "--:--",
+    "departBg": "#ECEFF1",
+    "departColor": "#90A4AE",
+    "arriveStatus": "Waiting",
+    "arriveStatusBg": "#B0BEC5",
+    "arrivePending": true,
+    "departStatus": "Waiting",
+    "departStatusBg": "#B0BEC5",
+    "departPending": true
+  },
+  "props": {
+    "defaultSize": {
+      "width": 900,
+      "height": 66
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "row",
+      "style": {
+        "borderBottom": "1px solid #C9D3DC",
+        "alignItems": "stretch"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "TruckNo"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#1F2D3D",
+            "fontSize": "20px",
+            "textAlign": "center",
+            "justifyContent": "center",
+            "borderRight": "1px solid #C9D3DC",
+            "whiteSpace": "nowrap",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.2,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.truckNo"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Customer"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#1F2D3D",
+            "fontSize": "20px",
+            "textAlign": "center",
+            "justifyContent": "center",
+            "borderRight": "1px solid #C9D3DC",
+            "whiteSpace": "nowrap",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.customer"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "ArrivePlan"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#1F2D3D",
+            "fontSize": "20px",
+            "textAlign": "center",
+            "justifyContent": "center",
+            "borderRight": "1px solid #C9D3DC",
+            "whiteSpace": "nowrap",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.0,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.arrivePlan"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "ArriveActual"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "padding": "6px 10px",
+            "borderRight": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.15,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Box"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontSize": "20px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "borderRadius": "8px",
+                "border": "1px solid #9E9E9E",
+                "color": "#1F2D3D",
+                "padding": "2px 6px",
+                "width": "100%"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.arriveActual"
+                  }
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.arriveBg"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.arriveColor"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "DepartPlan"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#1F2D3D",
+            "fontSize": "20px",
+            "textAlign": "center",
+            "justifyContent": "center",
+            "borderRight": "1px solid #C9D3DC",
+            "whiteSpace": "nowrap",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.0,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": {
+                "path": "view.params.departPlan"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "DepartActual"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "padding": "6px 10px",
+            "borderRight": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.15,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Box"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontSize": "20px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "borderRadius": "8px",
+                "border": "1px solid #9E9E9E",
+                "color": "#1F2D3D",
+                "padding": "2px 6px",
+                "width": "100%"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.departActual"
+                  }
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.departBg"
+                  }
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.departColor"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "ArriveStatus"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "padding": "6px 10px",
+            "borderRight": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.35,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Box"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontSize": "19px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "color": "#FFFFFF",
+                "borderRadius": "8px",
+                "padding": "4px 6px",
+                "width": "100%"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.arriveStatus"
+                  }
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.arriveStatusBg"
+                  }
+                }
+              },
+              "props.style.outline": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({view.params.arrivePending} && {view.params.arriveStatus} = 'Delay', '3px dashed #B71C1C', 'none')"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "DepartStatus"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "justifyContent": "center",
+            "padding": "6px 10px",
+            "borderRight": "1px solid #C9D3DC"
+          }
+        },
+        "position": {
+          "basis": "0",
+          "grow": 1.35,
+          "shrink": 1
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Box"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "fontSize": "19px",
+                "fontWeight": "bold",
+                "textAlign": "center",
+                "color": "#FFFFFF",
+                "borderRadius": "8px",
+                "padding": "4px 6px",
+                "width": "100%"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.departStatus"
+                  }
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.params.departStatusBg"
+                  }
+                }
+              },
+              "props.style.outline": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "if({view.params.departPending} && {view.params.departStatus} = 'Delay', '3px dashed #B71C1C', 'none')"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "type": "property",
+          "config": {
+            "path": "view.params.rowBg"
+          }
+        }
+      }
+    }
+  },
+  "propConfig": {
+    "params.truckNo": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.customer": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arrivePlan": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveActual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departPlan": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departActual": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departColor": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveStatus": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arriveStatusBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.arrivePending": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departStatus": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departStatusBg": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.departPending": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  }
+}

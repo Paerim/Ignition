@@ -590,9 +590,14 @@ def build_dashboard():
 def write_page_config():
     d = os.path.join(PERSP, "page-config")
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "config.json"), "w") as f:
-        json.dump({"pages": {"/": {"title": "HUB 4x4 Quality", "viewPath": "HUB4x4/QualityDashboard"}},
-                   "sharedDocks": {}}, f, indent=2)
+    path = os.path.join(d, "config.json")
+    cfg = {"pages": {}, "sharedDocks": {}}
+    if os.path.exists(path):  # keep pages added by other builders (tools/build_staging_views.py)
+        with open(path) as f:
+            cfg = json.load(f)
+    cfg["pages"]["/"] = {"title": "HUB 4x4 Quality", "viewPath": "HUB4x4/QualityDashboard"}
+    with open(path, "w") as f:
+        json.dump(cfg, f, indent=2)
     write_resource(d, "config.json")
 
 

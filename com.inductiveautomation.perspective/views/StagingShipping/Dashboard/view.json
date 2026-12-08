@@ -1,0 +1,1843 @@
+{
+  "custom": {
+    "now": null,
+    "data": {}
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "#0E2A3B",
+        "fontFamily": "Segoe UI, Tahoma, Arial, sans-serif",
+        "classes": ""
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "backgroundColor": "#0B2230"
+          }
+        },
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 0.08333
+        },
+        "children": []
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Title"
+        },
+        "props": {
+          "text": "Staging and Shipping Dashboard",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": "40px",
+            "fontWeight": "bold",
+            "paddingLeft": "28px"
+          }
+        },
+        "position": {
+          "x": 0.0,
+          "y": 0.00926,
+          "width": 0.39583,
+          "height": 0.06481
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "KpiTrucks"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#455A64",
+            "borderRadius": "6px",
+            "padding": "2px"
+          }
+        },
+        "position": {
+          "x": 0.46875,
+          "y": 0.01111,
+          "width": 0.05729,
+          "height": 0.06111
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "T"
+            },
+            "props": {
+              "text": "Trucks",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "15px",
+                "textAlign": "center",
+                "opacity": 0.85
+              }
+            },
+            "position": {
+              "basis": "22px",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "V"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "26px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.summary.total"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "KpiOnTime"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#2DB84B",
+            "borderRadius": "6px",
+            "padding": "2px"
+          }
+        },
+        "position": {
+          "x": 0.53125,
+          "y": 0.01111,
+          "width": 0.05729,
+          "height": 0.06111
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "T"
+            },
+            "props": {
+              "text": "On time",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "15px",
+                "textAlign": "center",
+                "opacity": 0.85
+              }
+            },
+            "position": {
+              "basis": "22px",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "V"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "26px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.summary.onTime"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "KpiDelay"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#E53935",
+            "borderRadius": "6px",
+            "padding": "2px"
+          }
+        },
+        "position": {
+          "x": 0.59375,
+          "y": 0.01111,
+          "width": 0.05729,
+          "height": 0.06111
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "T"
+            },
+            "props": {
+              "text": "Delay",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "15px",
+                "textAlign": "center",
+                "opacity": 0.85
+              }
+            },
+            "position": {
+              "basis": "22px",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "V"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "26px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.summary.delay"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "KpiAdvance"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#1E88E5",
+            "borderRadius": "6px",
+            "padding": "2px"
+          }
+        },
+        "position": {
+          "x": 0.65625,
+          "y": 0.01111,
+          "width": 0.05729,
+          "height": 0.06111
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "T"
+            },
+            "props": {
+              "text": "Advance",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "15px",
+                "textAlign": "center",
+                "opacity": 0.85
+              }
+            },
+            "position": {
+              "basis": "22px",
+              "grow": 0,
+              "shrink": 0
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "V"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "26px",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.summary.advance"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Clock"
+        },
+        "props": {
+          "text": "",
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": "34px",
+            "fontWeight": "bold",
+            "textAlign": "right",
+            "paddingRight": "28px",
+            "whiteSpace": "nowrap"
+          }
+        },
+        "position": {
+          "x": 0.72396,
+          "y": 0.00926,
+          "width": 0.27604,
+          "height": 0.06481
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "dateFormat({view.custom.now}, 'dd/MM/yyyy   HH:mm:ss')"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Frame"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "border": "4px solid #C62828",
+            "borderRadius": "8px",
+            "pointerEvents": "none"
+          }
+        },
+        "position": {
+          "x": 0.00729,
+          "y": 0.08889,
+          "width": 0.98542,
+          "height": 0.89444
+        },
+        "children": []
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "ShippingMonitoring"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": "6px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 0.01458,
+          "y": 0.0963,
+          "width": 0.48021,
+          "height": 0.87778
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "TitleBar"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "alignItems": "center",
+                "borderBottom": "2px solid #C9D3DC",
+                "paddingLeft": "190px"
+              }
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Title"
+                },
+                "props": {
+                  "text": "Shipping Monitoring",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "30px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "DateTime"
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#5B6B7A",
+                    "fontSize": "17px",
+                    "textAlign": "right",
+                    "whiteSpace": "pre",
+                    "lineHeight": "1.3",
+                    "paddingRight": "14px"
+                  }
+                },
+                "position": {
+                  "basis": "190px",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat('Date : ', dateFormat({view.custom.now}, 'dd/MM/yyyy'), '\\n', 'Time : ', dateFormat({view.custom.now}, 'HH:mm:ss'))"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "GroupHead"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "borderBottom": "1px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "44px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "TruckNo"
+                },
+                "props": {
+                  "text": "Truck No.",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.2,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Customer"
+                },
+                "props": {
+                  "text": "Customer",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Staging"
+                },
+                "props": {
+                  "text": "Staging",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.75,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Shipping"
+                },
+                "props": {
+                  "text": "Shipping",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.75,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Loading"
+                },
+                "props": {
+                  "text": "Loading",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.75,
+                  "shrink": 1
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "SubHead"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "borderBottom": "2px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "36px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "TruckNo"
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.2,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Customer"
+                },
+                "props": {
+                  "text": "name",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "15px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "normal"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "stagingP"
+                },
+                "props": {
+                  "text": "Plan",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.6,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "stagingA"
+                },
+                "props": {
+                  "text": "Actual",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "shippingP"
+                },
+                "props": {
+                  "text": "Plan",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.6,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "shippingA"
+                },
+                "props": {
+                  "text": "Actual",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "loadingP"
+                },
+                "props": {
+                  "text": "Plan",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.6,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "loadingA"
+                },
+                "props": {
+                  "text": "Actual",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.15,
+                  "shrink": 1
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.display.flex-repeater",
+            "version": 0,
+            "meta": {
+              "name": "Rows"
+            },
+            "props": {
+              "path": "StagingShipping/Components/ShippingRow",
+              "direction": "column",
+              "instances": [],
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": true,
+              "elementPosition": {
+                "basis": "66px",
+                "grow": 0,
+                "shrink": 0
+              },
+              "style": {
+                "overflowY": "auto"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.shipping"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Foot"
+            },
+            "props": {
+              "text": "Actual from PLC sensors #1 / #2 / #3.  Box border = status against the plan window.",
+              "style": {
+                "color": "#5B6B7A",
+                "fontSize": "15px",
+                "paddingLeft": "12px",
+                "borderTop": "1px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "40px",
+              "grow": 0,
+              "shrink": 0
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "TruckMonitoring"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#FFFFFF",
+            "borderRadius": "6px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 0.50521,
+          "y": 0.0963,
+          "width": 0.48021,
+          "height": 0.87778
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "TitleBar"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "alignItems": "center",
+                "borderBottom": "2px solid #C9D3DC",
+                "paddingLeft": "190px"
+              }
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Title"
+                },
+                "props": {
+                  "text": "Truck Monitoring",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "30px",
+                    "fontWeight": "bold",
+                    "textAlign": "center"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "DateTime"
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#5B6B7A",
+                    "fontSize": "17px",
+                    "textAlign": "right",
+                    "whiteSpace": "pre",
+                    "lineHeight": "1.3",
+                    "paddingRight": "14px"
+                  }
+                },
+                "position": {
+                  "basis": "190px",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat('Date : ', dateFormat({view.custom.now}, 'dd/MM/yyyy'), '\\n', 'Time : ', dateFormat({view.custom.now}, 'HH:mm:ss'))"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "GroupHead"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "borderBottom": "1px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "44px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "TruckNo"
+                },
+                "props": {
+                  "text": "Truck No.",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.2,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Customer"
+                },
+                "props": {
+                  "text": "Customer",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Arrive"
+                },
+                "props": {
+                  "text": "Truck Arrive",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Depart"
+                },
+                "props": {
+                  "text": "Truck Departure",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Status"
+                },
+                "props": {
+                  "text": "Status",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "20px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#DCE3EA",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 2.7,
+                  "shrink": 1
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "SubHead"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "borderBottom": "2px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "36px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "TruckNo"
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "18px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.2,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Customer"
+                },
+                "props": {
+                  "text": "name",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "15px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "normal"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.1,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "AP"
+                },
+                "props": {
+                  "text": "Plan",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.0,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "AA"
+                },
+                "props": {
+                  "text": "Actual",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "DP"
+                },
+                "props": {
+                  "text": "Plan",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.0,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "DA"
+                },
+                "props": {
+                  "text": "Actual",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.15,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "SA"
+                },
+                "props": {
+                  "text": "Arrive",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.35,
+                  "shrink": 1
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "SD"
+                },
+                "props": {
+                  "text": "Departure",
+                  "style": {
+                    "color": "#1F2D3D",
+                    "fontSize": "17px",
+                    "textAlign": "center",
+                    "justifyContent": "center",
+                    "borderRight": "1px solid #C9D3DC",
+                    "whiteSpace": "nowrap",
+                    "overflow": "hidden",
+                    "backgroundColor": "#EEF2F6",
+                    "fontWeight": "bold"
+                  }
+                },
+                "position": {
+                  "basis": "0",
+                  "grow": 1.35,
+                  "shrink": 1
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.display.flex-repeater",
+            "version": 0,
+            "meta": {
+              "name": "Rows"
+            },
+            "props": {
+              "path": "StagingShipping/Components/TruckRow",
+              "direction": "column",
+              "instances": [],
+              "useDefaultViewWidth": false,
+              "useDefaultViewHeight": true,
+              "elementPosition": {
+                "basis": "66px",
+                "grow": 0,
+                "shrink": 0
+              },
+              "style": {
+                "overflowY": "auto"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.data.truck"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "version": 0,
+            "meta": {
+              "name": "Legend"
+            },
+            "props": {
+              "direction": "row",
+              "style": {
+                "alignItems": "center",
+                "paddingLeft": "12px",
+                "borderTop": "1px solid #C9D3DC"
+              }
+            },
+            "position": {
+              "basis": "40px",
+              "grow": 0,
+              "shrink": 0
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "LOntime"
+                },
+                "props": {
+                  "direction": "row",
+                  "style": {
+                    "alignItems": "center",
+                    "marginRight": "22px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Dot"
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "width": "18px",
+                        "height": "18px",
+                        "borderRadius": "4px",
+                        "backgroundColor": "#2DB84B"
+                      }
+                    },
+                    "position": {
+                      "basis": "18px",
+                      "grow": 0,
+                      "shrink": 0
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "version": 0,
+                    "meta": {
+                      "name": "T"
+                    },
+                    "props": {
+                      "text": "On time",
+                      "style": {
+                        "color": "#1F2D3D",
+                        "fontSize": "16px",
+                        "paddingLeft": "6px"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "LDelay"
+                },
+                "props": {
+                  "direction": "row",
+                  "style": {
+                    "alignItems": "center",
+                    "marginRight": "22px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Dot"
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "width": "18px",
+                        "height": "18px",
+                        "borderRadius": "4px",
+                        "backgroundColor": "#E53935"
+                      }
+                    },
+                    "position": {
+                      "basis": "18px",
+                      "grow": 0,
+                      "shrink": 0
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "version": 0,
+                    "meta": {
+                      "name": "T"
+                    },
+                    "props": {
+                      "text": "Delay",
+                      "style": {
+                        "color": "#1F2D3D",
+                        "fontSize": "16px",
+                        "paddingLeft": "6px"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "LAdvance"
+                },
+                "props": {
+                  "direction": "row",
+                  "style": {
+                    "alignItems": "center",
+                    "marginRight": "22px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Dot"
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "width": "18px",
+                        "height": "18px",
+                        "borderRadius": "4px",
+                        "backgroundColor": "#1E88E5"
+                      }
+                    },
+                    "position": {
+                      "basis": "18px",
+                      "grow": 0,
+                      "shrink": 0
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "version": 0,
+                    "meta": {
+                      "name": "T"
+                    },
+                    "props": {
+                      "text": "Advance",
+                      "style": {
+                        "color": "#1F2D3D",
+                        "fontSize": "16px",
+                        "paddingLeft": "6px"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "version": 0,
+                "meta": {
+                  "name": "LWaiting"
+                },
+                "props": {
+                  "direction": "row",
+                  "style": {
+                    "alignItems": "center",
+                    "marginRight": "22px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 0,
+                  "shrink": 0
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "version": 0,
+                    "meta": {
+                      "name": "Dot"
+                    },
+                    "props": {
+                      "direction": "row",
+                      "style": {
+                        "width": "18px",
+                        "height": "18px",
+                        "borderRadius": "4px",
+                        "backgroundColor": "#B0BEC5"
+                      }
+                    },
+                    "position": {
+                      "basis": "18px",
+                      "grow": 0,
+                      "shrink": 0
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "version": 0,
+                    "meta": {
+                      "name": "T"
+                    },
+                    "props": {
+                      "text": "Waiting",
+                      "style": {
+                        "color": "#1F2D3D",
+                        "fontSize": "16px",
+                        "paddingLeft": "6px"
+                      }
+                    },
+                    "position": {
+                      "basis": "auto",
+                      "grow": 0,
+                      "shrink": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.display.label",
+                "version": 0,
+                "meta": {
+                  "name": "Tol"
+                },
+                "props": {
+                  "text": "",
+                  "style": {
+                    "color": "#5B6B7A",
+                    "fontSize": "15px",
+                    "textAlign": "right",
+                    "paddingRight": "12px"
+                  }
+                },
+                "position": {
+                  "basis": "auto",
+                  "grow": 1,
+                  "shrink": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "type": "expr",
+                      "config": {
+                        "expression": "concat('Arrive / Departure from HMI.  On time = plan ', if({view.custom.data.tolerance} > 0, concat('+/- ', toStr({view.custom.data.tolerance}), ' min'), '(same minute)'))"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "EditPlan"
+        },
+        "props": {
+          "text": "Edit plan",
+          "style": {
+            "color": "#90A4AE",
+            "fontSize": "13px",
+            "textAlign": "right",
+            "cursor": "pointer",
+            "paddingRight": "18px",
+            "textDecoration": "underline"
+          }
+        },
+        "position": {
+          "x": 0.88542,
+          "y": 0.98333,
+          "width": 0.11458,
+          "height": 0.01667
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate('/staging/plan')"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "propConfig": {
+    "custom.now": {
+      "persistent": true,
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "now(1000)"
+        }
+      }
+    },
+    "custom.data": {
+      "persistent": true,
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "now(2000)"
+        },
+        "transforms": [
+          {
+            "type": "script",
+            "code": "\treturn staging.data.getDashboard()"
+          }
+        ]
+      }
+    }
+  }
+}

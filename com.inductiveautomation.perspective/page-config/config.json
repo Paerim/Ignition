@@ -3,6 +3,18 @@
     "/": {
       "title": "HUB 4x4 Quality",
       "viewPath": "HUB4x4/QualityDashboard"
+    },
+    "/staging": {
+      "title": "Staging and Shipping",
+      "viewPath": "StagingShipping/Dashboard"
+    },
+    "/staging/hmi": {
+      "title": "Truck HMI",
+      "viewPath": "StagingShipping/HMI"
+    },
+    "/staging/plan": {
+      "title": "Staging Plan",
+      "viewPath": "StagingShipping/PlanEditor"
     }
   },
   "sharedDocks": {}

@@ -1,0 +1,249 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1024,
+      "height": 768
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0E2A3B",
+        "fontFamily": "Segoe UI, Tahoma, Arial, sans-serif"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Head"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "backgroundColor": "#0B2230",
+            "alignItems": "center"
+          }
+        },
+        "position": {
+          "basis": "64px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Title"
+            },
+            "props": {
+              "text": "Truck HMI",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "28px",
+                "fontWeight": "bold",
+                "paddingLeft": "16px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 1,
+              "shrink": 1
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "version": 0,
+            "meta": {
+              "name": "Clock"
+            },
+            "props": {
+              "text": "",
+              "style": {
+                "color": "#FFFFFF",
+                "fontSize": "22px",
+                "paddingRight": "16px"
+              }
+            },
+            "position": {
+              "basis": "auto",
+              "grow": 0,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "expr",
+                  "config": {
+                    "expression": "dateFormat(now(1000), 'dd/MM/yyyy HH:mm:ss')"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "version": 0,
+        "meta": {
+          "name": "Next"
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "padding": "4px 8px"
+          }
+        },
+        "position": {
+          "basis": "96px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "children": [
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "NextArrive"
+            },
+            "props": {
+              "text": "Truck Arrive  (next truck)",
+              "style": {
+                "fontSize": "24px",
+                "fontWeight": "bold",
+                "backgroundColor": "#2E6DB4",
+                "borderRadius": "10px",
+                "margin": "8px"
+              }
+            },
+            "position": {
+              "basis": "0",
+              "grow": 1,
+              "shrink": 1
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tstaging.data.stamp('arriveActual')"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.input.button",
+            "version": 0,
+            "meta": {
+              "name": "NextDepart"
+            },
+            "props": {
+              "text": "Truck Departure  (next truck)",
+              "style": {
+                "fontSize": "24px",
+                "fontWeight": "bold",
+                "backgroundColor": "#2E6DB4",
+                "borderRadius": "10px",
+                "margin": "8px"
+              }
+            },
+            "position": {
+              "basis": "0",
+              "grow": 1,
+              "shrink": 1
+            },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tstaging.data.stamp('departActual')"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.display.label",
+        "version": 0,
+        "meta": {
+          "name": "Hint"
+        },
+        "props": {
+          "text": "Press the button when the truck arrives / leaves. Actual time = time of the press. Use the row buttons to pick a specific truck.",
+          "style": {
+            "color": "#CFD8DC",
+            "fontSize": "15px",
+            "paddingLeft": "18px"
+          }
+        },
+        "position": {
+          "basis": "28px",
+          "grow": 0,
+          "shrink": 0
+        }
+      },
+      {
+        "type": "ia.display.flex-repeater",
+        "version": 0,
+        "meta": {
+          "name": "Rows"
+        },
+        "props": {
+          "path": "StagingShipping/Components/TruckHmiRow",
+          "direction": "column",
+          "instances": [],
+          "useDefaultViewWidth": false,
+          "useDefaultViewHeight": true,
+          "elementPosition": {
+            "basis": "96px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "style": {
+            "overflowY": "auto",
+            "margin": "0 12px 12px 12px",
+            "borderRadius": "6px"
+          }
+        },
+        "position": {
+          "basis": "auto",
+          "grow": 1,
+          "shrink": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "now(1000)"
+              },
+              "transforms": [
+                {
+                  "type": "script",
+                  "code": "\treturn staging.data.getHmiRows()"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
